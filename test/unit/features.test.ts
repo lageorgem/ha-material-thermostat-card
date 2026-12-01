@@ -1080,6 +1080,25 @@ describe('mt-input-select', () => {
     });
   });
 
+  it('_onSelect calls select.select_option for a select entity', async () => {
+    const hass = makeHass({
+      'select.vanes': entityState('select.vanes', 'Up', { options: ['Up', 'Down', 'Swing'] }),
+    });
+    const el = await fixture<MtInputSelect>(
+      html`<mt-input-select .hass=${hass} entity="select.vanes"></mt-input-select>`
+    );
+    const items = rowItems(el);
+    expect(items.map((i) => i.value)).to.deep.equal(['Up', 'Down', 'Swing']);
+    expect(items.find((i) => i.value === 'Up')!.active).to.be.true;
+    selectValue(el, 'Swing');
+    expect(hass.__calls).to.have.lengthOf(1);
+    expect(hass.__calls[0]).to.deep.include({ domain: 'select', service: 'select_option' });
+    expect(hass.__calls[0].data).to.deep.equal({
+      entity_id: 'select.vanes',
+      option: 'Swing',
+    });
+  });
+
   it('_onSelect does not call a service when state is missing', async () => {
     const hass = makeHass({
       'input_select.mode': isState(['morning', 'day']),

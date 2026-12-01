@@ -1516,6 +1516,17 @@ describe('mt-input-select-editor', () => {
     expect(el.shadowRoot!.querySelector('p.hint')).to.not.equal(null);
   });
 
+  it('entity-picker offers input_select and select entities', async () => {
+    const el = await mount({ type: 'input-select', entity: '' });
+    const picker = el.shadowRoot!.querySelector('mt-entity-picker') as any;
+    expect(picker.includeDomains).to.deep.equal(['input_select', 'select']);
+  });
+
+  it('_values() reads options from a select entity', async () => {
+    const el = await withOptions('select.vanes');
+    expect((el as any)._values()).to.deep.equal(['home', 'away', 'sleep']);
+  });
+
   it('entity-picker value falls back to "" when feature.entity is undefined', async () => {
     const el = await mount({ type: 'input-select' } as InputSelectFeatureConfig);
     const picker = el.shadowRoot!.querySelector('mt-entity-picker') as any;
