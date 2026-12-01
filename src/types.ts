@@ -33,7 +33,7 @@ export type FeatureType =
   | 'comfort';
 
 /**
- * Per-option override for the built-in climate selectors and for input_select.
+ * Per-option override for the built-in climate selectors and for input_select/select.
  * `value` keys the override to an underlying option; `label`/`icon` override
  * the displayed text/icon; `hide` removes the option from the row.
  */
