@@ -6,9 +6,10 @@ import { prettyLabel, orderValues } from '../theme';
 import './selector-row';
 
 /**
- * A selector bound to an `input_select` entity. Options come from the entity's
- * `options` attribute; per-option label/icon/hide overrides come from config.
- * Selecting an option calls `input_select.select_option`.
+ * A selector bound to an `input_select` or `select` entity. Options come from
+ * the entity's `options` attribute; per-option label/icon/hide overrides come
+ * from config. Selecting an option calls `select_option` in the entity's own
+ * domain (`input_select.select_option` or `select.select_option`).
  */
 @customElement('mt-input-select')
 export class MtInputSelect extends LitElement {
@@ -54,7 +55,8 @@ export class MtInputSelect extends LitElement {
    */
   private _onSelect(e: CustomEvent): void {
     if (!this._stateObj) return;
-    this.hass.callService('input_select', 'select_option', {
+    const domain = this.entity.startsWith('select.') ? 'select' : 'input_select';
+    this.hass.callService(domain, 'select_option', {
       entity_id: this.entity,
       option: e.detail.value,
     });

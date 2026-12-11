@@ -14,6 +14,7 @@ const DOMAIN_ICON: Record<string, string> = {
   fan: 'mdi:fan',
   input_boolean: 'mdi:toggle-switch',
   input_select: 'mdi:format-list-bulleted',
+  select: 'mdi:format-list-bulleted',
   button: 'mdi:gesture-tap-button',
   input_button: 'mdi:gesture-tap-button',
   scene: 'mdi:palette',

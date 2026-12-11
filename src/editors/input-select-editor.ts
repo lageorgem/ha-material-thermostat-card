@@ -11,7 +11,8 @@ import './color-field';
 import './entity-picker';
 
 /**
- * Editor for the `input_select` feature: entity picker, optional row label,
+ * Editor for the `input-select` feature (an `input_select` or `select` entity):
+ * entity picker, optional row label,
  * icon/dropdown display, and per-option label/icon/hide overrides sourced from
  * the selected entity's `options`.
  */
@@ -97,8 +98,8 @@ export class MtInputSelectEditor extends LitElement {
         <mt-entity-picker
           .hass=${this.hass}
           .value=${this.feature.entity ?? ''}
-          .includeDomains=${['input_select']}
-          label="Input select entity"
+          .includeDomains=${['input_select', 'select']}
+          label="Select entity"
           .allowCustom=${true}
           @value-changed=${(e: CustomEvent) => this._emit({ entity: e.detail.value })}
         ></mt-entity-picker>
@@ -126,7 +127,7 @@ export class MtInputSelectEditor extends LitElement {
         ></mt-width-field>
 
         ${values.length === 0
-          ? html`<p class="hint">Pick an input_select entity to customize its options.</p>`
+          ? html`<p class="hint">Pick an input_select or select entity to customize its options.</p>`
           : html`<ha-sortable handle-selector=".handle" @item-moved=${this._moveOption}>
               <div class="options">
               ${this._orderedValues().map((value) => {

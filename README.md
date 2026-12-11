@@ -67,7 +67,7 @@ gracefully under any Home Assistant theme.
 - 🏠 **Google‑Home‑style dial**: no mode label cluttering the number (the HVAC chips show the mode), and the active **preset icon** (e.g. the eco leaf) under the temperature when the preset‑modes feature is added.
 - 🧩 Climate **HVAC / fan / swing / horizontal swing / preset** selectors as an **icon row**, a **dropdown**, or a **Google‑Home‑style tile** (icon + title + current value), each with an optional **title**.
 - ✏️ Per‑option **label / icon / color / hide** overrides, and **drag‑to‑reorder** options & list items — from a compact visual editor (an icon **pill**: pick an icon or disable it, a **color pill** that defaults to the theme/mode color, plus a custom title).
-- 🎛️ Custom‑entity controls: **`input_select`**, **switch group**, **switch list**, **button list**, **entity tiles**, **sensor list**.
+- 🎛️ Custom‑entity controls: **`input_select` / `select`**, **switch group**, **switch list**, **button list**, **entity tiles**, **sensor list**.
 - 💡 **Suggested for climate entities** in the card picker (Home Assistant 2026.6+).
 - 📐 **Percentage widths** that fill and wrap correctly at any card size, with a side‑by‑side wide mode.
 - 🌬️ A bundled **`mt:` AC swing icon set**, searchable in the icon picker.
@@ -346,7 +346,7 @@ Add any number of rows under `features:`. Each entry has a `type` and type‑spe
 | `climate-preset-modes`           | the card's climate entity    | sets the **preset** (eco / away / …)                                                              |
 | `water-heater-operation-modes`   | the card's water heater      | calls `water_heater.set_operation_mode`                                                           |
 | `water-heater-away-mode`         | the card's water heater      | toggles `water_heater.set_away_mode` when supported                                               |
-| `input-select`                   | an `input_select` entity     | selects an option                                                                                 |
+| `input-select`                   | an `input_select` or `select` entity | selects an option (`input_select.select_option` / `select.select_option`)                 |
 | `switch-group`                   | a list of switches           | **mutually exclusive** — turns the others **off**, then the chosen one **on**                     |
 | `switch-list`                    | a list of switches           | each toggles **independently** (several can be on)                                                |
 | `button-list`                    | buttons / scenes / scripts   | each **pressed** independently                                                                    |
@@ -571,7 +571,8 @@ shown. Unlisted values keep their defaults, including the bundled `mt:` icons fo
 
 ### `input-select`
 
-An `input_select` entity as a selector — the same three display modes as the climate selectors:
+An `input_select` helper or a `select` entity (for example an ESPHome or MQTT select) as a selector — the same three
+display modes as the climate selectors:
 
 <table>
   <tr>
@@ -603,6 +604,16 @@ An `input_select` entity as a selector — the same three display modes as the c
       icon: mdi:sofa
     - value: away
       icon: mdi:home-export-outline
+```
+
+A `select` entity works the same way; the card calls `select_option` in the entity's own domain
+(`select.select_option` or `input_select.select_option`). For example, the vane positions of an air conditioner:
+
+```yaml
+- type: input-select
+  entity: select.living_room_ac_vertical_vanes
+  label: Vertical vanes
+  display: icons
 ```
 
 > A feature‑level `label` renders as a **title above the control** (in `icons`/`dropdown` modes) or as
