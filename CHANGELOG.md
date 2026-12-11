@@ -4,14 +4,15 @@ All notable changes to the **Material Thermostat Card** are documented here. Thi
 project adheres to [Semantic Versioning](https://semver.org/) and the format of
 [Keep a Changelog](https://keepachangelog.com/).
 
-## [Unreleased]
+## [1.12.0] — 2026-12-11
 
 ### Added
 
 - The `input-select` feature now also accepts `select` entities (for example ESPHome
   or MQTT selects). Choosing an option calls `select.select_option` for `select.*`
   entities and `input_select.select_option` for `input_select.*` helpers, and the
-  editor's entity picker offers both domains.
+  editor's entity picker offers both domains
+  ([#7](https://github.com/lageorgem/ha-material-thermostat-card/pull/7)).
 
 ## [1.11.2] — 2026-10-29
 
